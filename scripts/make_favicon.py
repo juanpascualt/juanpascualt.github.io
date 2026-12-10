@@ -73,4 +73,4 @@ if __name__ == '__main__':
     p = main()
     if len(sys.argv) > 1:
         p.save(sys.argv[1])
-    print('wrote favicon.ico and apple-touch-icon.png')
+    print('wrote favicon.ico, apple-touch-icon.png and favicon-192.png')
