@@ -3,6 +3,8 @@
 Writes, at the site root:
   favicon.ico           16, 32 and 48 px, each drawn at 16x and averaged down
   apple-touch-icon.png  180 px, without the frame (iOS and Safari round the corners)
+  favicon-192.png       192 px, without the frame, letters well inside the circle that
+                        Google Search crops its result icons to
 
 Letters are Helvetica Bold, the macOS system font. Run on a Mac:
   python3 scripts/make_favicon.py
@@ -57,6 +59,7 @@ def main():
     icons[48].save(ROOT / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)],
                    append_images=[icons[16], icons[32]])
     tile(180, 0, ink_width=0.62).save(ROOT / 'apple-touch-icon.png', optimize=True)
+    tile(192, 0, ink_width=0.72).save(ROOT / 'favicon-192.png', optimize=True)
     preview = Image.new('RGB', (16 + 32 + 48 + 180 + 50, 190), (238, 238, 238))
     x = 10
     for size in (16, 32, 48):
