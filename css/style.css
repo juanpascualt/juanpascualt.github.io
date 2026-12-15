@@ -610,7 +610,13 @@ section[id] {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
+    align-items: start;
     margin-top: 1rem;
+}
+
+.paper-figures--wide {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 /* The charts print their title almost on the top edge but keep a wider left
@@ -630,8 +636,7 @@ section[id] {
 
 .paper-figures img {
     width: 100%;
-    aspect-ratio: 22 / 15;
-    object-fit: contain;
+    height: auto;
 }
 
 /* Presentations */
